@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GatePass - Automated Estate Security Clearance</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <div class="logo-text">
+          <h1>Gate<span>Pass</span></h1>
+          <p>Automated Estate Security</p>
+        </div>
+      </div>
+      <div class="header-status">
+        <div class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span class="status-label">Simulation Sandbox Active</span>
+        </div>
+        <div class="resident-selector-wrapper">
+          <label for="residentSelect">Switch Resident House:</label>
+          <select id="residentSelect" class="resident-select">
+            <option value="101">House 101 (Mr. Mwangi)</option>
+            <option value="104" selected>House 104 (Sarah Jenkins)</option>
+            <option value="205">House 205 (Dr. Patel)</option>
+            <option value="312">House 312 (The Omondis)</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Simulator Grid -->
+    <main class="simulator-grid">
+
+      <!-- PORTAL 1: VISITOR KIOSK -->
+      <section class="portal-card visitor-kiosk" id="visitor-portal">
+        <div class="portal-header">
+          <div class="portal-icon visitor-color">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <polyline points="17 11 19 13 23 9"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h2>Gate Kiosk Terminal</h2>
+            <p>Visitor & Driver Self-Registration</p>
+          </div>
+        </div>
+
+        <!-- Form Category Tabs -->
+        <div class="kiosk-tabs">
+          <button class="kiosk-tab active" data-tab="standard-visitor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="tab-svg">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Standard Visitor
+          </button>
+          <button class="kiosk-tab" data-tab="cab-delivery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="tab-svg">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            Cab & Delivery
+          </button>
+        </div>
+
+        <div class="kiosk-body">
+          <!-- Standard Visitor Form -->
+          <form id="form-standard-visitor" class="kiosk-form active">
+            <div class="form-group">
+              <label for="vis-name">Full Name</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <input type="text" id="vis-name" placeholder="e.g. John Doe" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="vis-id">National ID Number</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="7" y1="8" x2="17" y2="8"></line><line x1="7" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="12" y2="16"></line></svg>
+                  <input type="text" id="vis-id" placeholder="e.g. 38472910" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="vis-phone">Phone Number</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <input type="tel" id="vis-phone" placeholder="e.g. 0712345678" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="vis-house">House Number to Visit</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                  <input type="text" id="vis-house" placeholder="e.g. 104" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="vis-plate">Vehicle License Plate <span class="optional-badge">Optional</span></label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="22" height="13" rx="2" ry="2"></rect><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+                  <input type="text" id="vis-plate" placeholder="e.g. KDL 482A">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="vis-pin">Pre-Approved Resident PIN <span class="optional-badge">Skip clearance queue if resident gave a PIN</span></label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <input type="text" id="vis-pin" maxlength="6" placeholder="e.g. 482910">
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn visitor-color-btn">
+              <span>Submit Registration</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </form>
+
+          <!-- Cab & Delivery Form -->
+          <form id="form-cab-delivery" class="kiosk-form">
+            <div class="form-group">
+              <label>Service Type / Company</label>
+              <div class="company-selector">
+                <button type="button" class="company-btn active" data-company="Uber">Uber</button>
+                <button type="button" class="company-btn" data-company="Bolt">Bolt</button>
+                <button type="button" class="company-btn" data-company="Amazon">Amazon</button>
+                <button type="button" class="company-btn" data-company="FedEx">FedEx</button>
+                <button type="button" class="company-btn" data-company="DHL">DHL</button>
+                <button type="button" class="company-btn" data-company="Other">Other</button>
+              </div>
+              <input type="hidden" id="cab-company" value="Uber">
+            </div>
+
+            <div class="form-group" id="other-company-group" style="display: none;">
+              <label for="cab-company-other">Specify Company Name</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                <input type="text" id="cab-company-other" placeholder="e.g. Glovo, Jumia">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cab-name">Driver / Courier Name</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                  <input type="text" id="cab-name" placeholder="e.g. David Mwangi" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cab-phone">Driver Phone Number</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <input type="tel" id="cab-phone" placeholder="e.g. 0722123456" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cab-plate">Vehicle License Plate</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="22" height="13" rx="2" ry="2"></rect><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+                  <input type="text" id="cab-plate" placeholder="e.g. KCX 789M" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cab-house">Visited House Number</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                  <input type="text" id="cab-house" placeholder="e.g. 104" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cab-pin">Pre-Approved Resident PIN <span class="optional-badge">If already shared by resident</span></label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <input type="text" id="cab-pin" maxlength="6" placeholder="e.g. 819203">
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn delivery-color-btn">
+              <span>Submit Driver Data</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Clearance Success/Pending Overlay Screen -->
+        <div id="kiosk-status-overlay" class="kiosk-overlay">
+          <div class="overlay-content">
+            <div id="overlay-icon-container" class="overlay-icon">
+              <!-- Dynamically populated via JS -->
+            </div>
+            <h3 id="overlay-title">Processing Request...</h3>
+            <p id="overlay-message">Verifying code and sending confirmation.</p>
+            <div id="overlay-sub-details" class="overlay-sub-details"></div>
+            <button id="overlay-dismiss" class="overlay-btn" style="display: none;">Done</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PORTAL 2: RESIDENT MOBILE APP SIMULATOR -->
+      <section class="portal-card resident-portal" id="resident-portal">
+        <div class="portal-header">
+          <div class="portal-icon resident-color">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="resident-heading-group">
+              <h2 id="res-portal-title">Resident Portal</h2>
+              <span class="house-badge" id="res-portal-house">House 104</span>
+            </div>
+            <p id="res-portal-name">Sarah Jenkins</p>
+          </div>
+        </div>
+
+        <!-- Pin Generation Area -->
+        <div class="pin-generator-card">
+          <div class="pin-card-header">
+            <h3>Pre-Approve Visitor</h3>
+            <p>Generate a secure security gate PIN code to share with visitors or delivery drivers ahead of time.</p>
+          </div>
+
+          <div class="generated-pin-container">
+            <div class="pin-code-display" id="active-pin-display">------</div>
+            <p class="pin-sub-text" id="pin-expiry-text">Tap generate to create a one-time gate PIN.</p>
+          </div>
+
+          <div class="pin-actions">
+            <button id="btn-generate-pin" class="btn btn-primary resident-color-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6m10-4a9 9 0 0 1-15 6.7L3 16"></path></svg>
+              Generate New PIN
+            </button>
+            <button id="btn-copy-pin" class="btn btn-secondary" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy PIN
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Incoming Requests notifications -->
+        <div class="resident-notifications-card">
+          <h3>Live Gate Requests</h3>
+          <p class="section-desc">Active gate clearances requiring your instant confirmation</p>
+          
+          <div id="incoming-requests-list" class="incoming-requests-list">
+            <!-- Empty state -->
+            <div class="empty-state" id="notifications-empty-state">
+              <div class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+              </div>
+              <p>No active gate requests.</p>
+              <span>Visitors arriving at the gate will trigger notification sound and flash options here.</span>
+            </div>
+            
+            <!-- Real-time notifications injected here -->
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PORTAL 3: GUARD SECURITY CONTROL PANEL -->
+      <section class="portal-card guard-portal" id="guard-portal">
+        <div class="portal-header">
+          <div class="portal-icon guard-color">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              <path d="M12 18v-3"></path>
+            </svg>
+          </div>
+          <div>
+            <h2>Guard Control Station</h2>
+            <p>Clearance Logs & Community Security Control</p>
+          </div>
+        </div>
+
+        <!-- Security Analytics/Stats Row -->
+        <div class="guard-analytics">
+          <div class="analytic-card">
+            <span class="analytic-label">Cleared Today</span>
+            <span class="analytic-value" id="stat-cleared-today">14</span>
+          </div>
+          <div class="analytic-card">
+            <span class="analytic-label">Inside Estate</span>
+            <span class="analytic-value active-count" id="stat-active-inside">3</span>
+          </div>
+          <div class="analytic-card">
+            <span class="analytic-label">Clearance Speed</span>
+            <span class="analytic-value speed-value" id="stat-clearance-speed">15s</span>
+          </div>
+        </div>
+
+        <!-- Guard Manual Pass Entry (Alternative) -->
+        <div class="manual-clearance-card">
+          <h3>Manual / Backup PIN Verification</h3>
+          <div class="manual-pin-entry">
+            <input type="text" id="guard-pin-input" maxlength="6" placeholder="Enter visitor's 6-digit PIN code">
+            <button id="btn-verify-pin" class="guard-color-btn">Verify PIN</button>
+          </div>
+          <p id="guard-pin-feedback" class="pin-feedback-text"></p>
+        </div>
+
+        <!-- Live Gate Logs Section -->
+        <div class="gate-logs-card">
+          <div class="logs-header">
+            <h3>Gate Traffic Logs</h3>
+            <button id="btn-clear-logs" class="btn-clear-logs-text">Reset Logs</button>
+          </div>
+          
+          <div class="logs-table-container">
+            <table class="logs-table">
+              <thead>
+                <tr>
+                  <th>Visitor Details</th>
+                  <th>Vehicle</th>
+                  <th>Visiting</th>
+                  <th>Status</th>
+                  <th>Timestamps</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="logs-tbody">
+                <!-- Log Rows injected here via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer / Sim info -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <p>&copy; 2026 GatePass Security Automation System.</p>
+      </div>
+      <div class="footer-right">
+        <span class="badge badge-success">Local Database Enabled</span>
+        <span class="badge badge-info">Multi-View Simulator Mode</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Audio elements for simulated sounds (using Web Audio API synthesizers to avoid loading errors) -->
+  <script src="app.js"></script>
+</body>
+</html>
